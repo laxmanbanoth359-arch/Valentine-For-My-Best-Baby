@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1518895949257-7621c3c786d7")
+    no-repeat center center / cover;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+  backdrop-filter: blur(6px);
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff2e63;
+  color: white;
+  margin-right: 20px;
+}
+
+#no {
+  background: #444;
+  color: white;
+  position: absolute;
+}
+
+#message {
+  margin-top: 30px;
+  font-size: 24px;
+  color: #ffd6e0;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Sandhya, will you be my Valentine? 🌹❤️</h1>
+
+  <button id="yes" onclick="sayYes()">Yes ❤️</button>
+  <button id="no">No ❌</button>
+
+  <div id="message">
+    Yayyy! 🌹💖 A beautiful love story begins 😍
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 120);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function sayYes() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
